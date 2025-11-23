@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Writing - Karaoke for Writers</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="container">
+    <!-- Control Panel -->
+    <aside class="control-panel">
+        <div class="panel-header">
+            <h1>Vibe Writing</h1>
+            <p class="subtitle">Karaoke for Writers</p>
+        </div>
+
+        <!-- File Upload Section -->
+        <section class="section">
+            <h2>Import Text</h2>
+            <div class="upload-area">
+                <input type="file" id="fileInput" accept=".txt,.pdf" hidden>
+                <button class="btn btn-secondary" onclick="document.getElementById('fileInput').click()">
+                    📄 Upload File (TXT/PDF)
+                </button>
+            </div>
+
+            <!-- PDF Page Controls -->
+            <div class="pdf-page-controls" id="pdfPageControls">
+                <label>
+                    PDF Page:
+                    <span id="pdfPageCurrent">1</span> /
+                    <span id="pdfPageTotal">1</span>
+                </label>
+                <input
+                    type="range"
+                    id="pdfPageSlider"
+                    min="1"
+                    max="1"
+                    value="1"
+                    step="1"
+                >
+            </div>
+
+            <div class="divider">OR</div>
+            <textarea id="textInput" placeholder="Paste your text here..."></textarea>
+            <button class="btn btn-primary" id="loadTextBtn">Load Text</button>
+        </section>
+
+        <!-- Playback Controls -->
+        <section class="section">
+            <h2>Playback Controls</h2>
+            <div class="controls">
+                <button class="btn btn-play" id="playBtn" disabled>▶ Play</button>
+                <button class="btn btn-secondary" id="pauseBtn" disabled>⏸ Pause</button>
+                <button class="btn btn-secondary" id="restartBtn" disabled>🔄 Restart</button>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="section">
+            <h2>Settings</h2>
+
+            <div class="setting-group">
+                <label for="wordDelay" id="wordDelayLabel">
+                    Word Delay: <span id="wordDelayValue">1900</span>ms
+                </label>
+                <input
+                    type="range"
+                    id="wordDelay"
+                    min="0"
+                    max="60000"
+                    value="1900"
+                    step="100"
+                >
+            </div>
+
+            <div class="setting-group">
+                <label for="sentencePause" id="sentencePauseLabel">
+                    Sentence Pause: <span id="sentencePauseValue">2500</span>ms
+                </label>
+                <input
+                    type="range"
+                    id="sentencePause"
+                    min="0"
+                    max="60000"
+                    value="2500"
+                    step="100"
+                >
+            </div>
+
+            <div class="setting-group">
+                <label class="toggle-label">
+                    <span>Reading Mode: <strong id="readingModeLabel">Word-by-Word</strong></span>
+                    <input type="checkbox" id="readingModeToggle">
+                    <span class="toggle-switch"></span>
+                </label>
+                <p class="field-hint">
+                    In Sentence-by-Sentence mode, timing sliders are disabled.
+                </p>
+            </div>
+
+            <div class="setting-group">
+                <label class="toggle-label">
+                    <span>Text-to-Speech</span>
+                    <input type="checkbox" id="ttsToggle">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <div class="setting-group">
+                <label for="voiceSelect">Voice</label>
+                <select id="voiceSelect" class="select">
+                    <option>Loading voices…</option>
+                </select>
+            </div>
+
+            <div class="setting-group">
+                <label class="toggle-label">
+                    <span>Dark Mode</span>
+                    <input type="checkbox" id="themeToggle">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+        </section>
+
+        <!-- Progress -->
+        <section class="section">
+            <div class="progress-info">
+                <span id="progressText">0 / 0 chunks</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+    </aside>
+
+    <!-- Writing & PDF Area -->
+    <main class="writing-page">
+        <!-- PDF Preview Panel -->
+        <div class="pdf-preview-container" id="pdfPreviewContainer">
+            <div class="pdf-preview-header">
+                <span>PDF Preview</span>
+                <button class="btn btn-secondary btn-sm" id="closePdfPreviewBtn">✕</button>
+            </div>
+            <iframe id="pdfPreview" class="pdf-preview" title="PDF preview"></iframe>
+        </div>
+
+        <!-- Drag Resizer -->
+        <div class="split-resizer" id="splitResizer"></div>
+
+        <!-- Writing Page -->
+        <div class="page-content" id="pageContainer">
+            <div class="page-inner" id="writingContent">
+                <div class="placeholder">
+                    👈 Upload a PDF and choose a page, or paste text to begin
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (typeof pdfjsLib !== 'undefined') {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<script src="script.js"></script>
+</body>
+</html>
